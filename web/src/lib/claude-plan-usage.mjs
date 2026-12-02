@@ -76,7 +76,7 @@ async function run(bin, { exec = execFile } = {}) {
   // settings from its working directory, and another local user must not be
   // able to plant them there. It also keeps the run out of any real project's
   // context and transcripts.
-  const cwd = await fsPromises.mkdtemp(path.join(os.tmpdir(), "career-ops-usage-"));
+  const cwd = await fsPromises.mkdtemp(path.join(os.tmpdir(), "Devzard-usage-"));
   try {
     return await new Promise((resolve, reject) => {
       const launch = prepareCliLaunch(bin, [

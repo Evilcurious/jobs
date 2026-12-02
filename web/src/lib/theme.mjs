@@ -1,12 +1,10 @@
-// Shared theme constants and pure helpers. Keeping this module free of React
-// and browser globals lets the bootstrap script, provider, and tests agree on
-// the same storage key and browser-chrome colors.
-
-export const THEME_STORAGE_KEY = "career-ops:theme";
+// Devzard theme — migrated from career-ops. Old key kept as fallback.
+export const THEME_STORAGE_KEY = "devzard:theme";
+export const LEGACY_THEME_KEY = "devzard:theme";
 
 export const THEME_COLORS = Object.freeze({
-  light: "#f7f6f3",
-  dark: "#0a0a0a",
+  light: "#F8FAFC",
+  dark: "#070B14",
 });
 
 /** @param {unknown} value */

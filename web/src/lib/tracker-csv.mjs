@@ -6,7 +6,7 @@
 
 import { firstMarkdownLinkTarget, postingHref } from "./posting-url.mjs";
 
-/** @typedef {import("./career-ops").Application} Application */
+/** @typedef {import("./Devzard").Application} Application */
 
 /** @type {{ name: string, read: (row: Application) => string | number, optional?: boolean }[]} */
 const COLUMNS = [

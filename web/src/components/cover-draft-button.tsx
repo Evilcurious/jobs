@@ -10,7 +10,7 @@ import { coverDraftButtonState } from "@/lib/pdf-button-state.mjs";
 import { COVER_TONES } from "@/lib/cover-tones.mjs";
 import { pipelineQuery } from "@/lib/pipeline-navigation.mjs";
 
-// Fires the real career-ops `cover` mode (worker kind "cover") for THIS
+// Fires the real Devzard `cover` mode (worker kind "cover") for THIS
 // application. cover.md will not draft until the candidate answers its four
 // Step 6 prompts, so the button opens those questions first. The draft lands in
 // the run log. Rendering it to PDF is still the CLI's Step 9.

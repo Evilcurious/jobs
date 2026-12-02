@@ -13,7 +13,7 @@ import path from "node:path";
  * written the report; it is deleted once the real report lands (or GC'd after
  * 4h if abandoned). Two consumers must agree on what that looks like:
  *
- * - `findReportFile` (career-ops.ts) — "RESERVED" sorts before nearly every real
+ * - `findReportFile` (Devzard.ts) — "RESERVED" sorts before nearly every real
  *   slug, so a surviving sentinel could be returned INSTEAD of the real report,
  *   making the report body and the Apply/PDF-ready checks disappear.
  * - `completedReportNames` (run-cli-support.mjs) — a sentinel must not count as

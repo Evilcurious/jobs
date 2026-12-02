@@ -1,5 +1,5 @@
-export const CONFIG_KEY = "career-ops:config";
-export const CONFIG_EVENT = "career-ops:config-changed";
+export const CONFIG_KEY = "devzard:config";
+export const CONFIG_EVENT = "devzard:config-changed";
 
 /**
  * @param {Pick<Storage, "setItem">} storage

@@ -5,29 +5,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { CoMark } from "@/components/co-mark";
+import { DevzardMark } from "@/components/co-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { WorkerPills } from "@/components/jobs/worker-pills";
 import { UsageMeter } from "@/components/usage-meter";
-import { instrumentSerif } from "@/lib/fonts";
 import { visibleNavItems, isActivePath } from "@/lib/nav-items";
 import { useJobs } from "@/components/jobs/job-store";
 
-// Mobile navigation (< md): a glass top bar + a right-side slide-over drawer that
-// mirrors the desktop sidebar (nav + workers + usage + theme). Premium details:
-// spring slide, scrim blur, swipe-to-close, body scroll-lock, Escape, focus move,
-// safe-area insets (notch / home bar), worker pulse, reduced-motion aware.
-// Motion/inset CSS is co-located (env() insets + the Tailwind v4 stale-CSS HMR gotcha).
 const STYLE = `
-/* Solid bg == the page bg == the theme-color meta, so Safari's top bar / status
-   strip / Dynamic Island and the header read as ONE continuous surface (seamless
-   on iOS, esp. dark). Top padding = the notch inset PLUS a comfortable base, so
-   the title never sits flush/cramped at the top (env() is 0 in browser mode). */
-.co-mnav{position:sticky;top:0;z-index:30;background:var(--bg);padding-top:calc(env(safe-area-inset-top) + .8rem)}
-.co-mscrim{position:fixed;inset:0;z-index:60;background:rgba(8,8,12,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.co-mnav{position:sticky;top:0;z-index:30;background:var(--bg);backdrop-filter:blur(8px);padding-top:calc(env(safe-area-inset-top) + .8rem)}
+.co-mscrim{position:fixed;inset:0;z-index:60;background:rgba(8,12,20,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s ease}
 .co-mscrim.open{opacity:1;pointer-events:auto}
-/* Unlayered, so no display here or it beats md:hidden. Closed, the extra 6rem
-   moves the shadow's blur and the html scrollbar gutter off screen. */
 .co-mdrawer{position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(20rem,86vw);overflow-y:auto;overscroll-behavior:contain;transform:translateX(calc(100% + 6rem));transition:transform .34s cubic-bezier(.32,.72,0,1);will-change:transform;box-shadow:-16px 0 48px -16px rgba(0,0,0,.4);padding-top:calc(env(safe-area-inset-top) + .25rem)}
 .co-mdrawer.open{transform:translateX(0)}
 .co-msafe{padding-bottom:calc(1rem + env(safe-area-inset-bottom))}
@@ -44,12 +32,10 @@ export function MobileNav({ followupsEnabled }: { followupsEnabled: boolean }) {
   const { jobs } = useJobs();
   const running = jobs.filter((j) => j.status === "running").length;
 
-  // Close on route change.
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
-  // Scroll-lock + Escape + move focus into the drawer while open.
   useEffect(() => {
     if (!open) return;
     const prevOverflow = document.body.style.overflow;
@@ -59,7 +45,6 @@ export function MobileNav({ followupsEnabled }: { followupsEnabled: boolean }) {
         setOpen(false);
         return;
       }
-      // Trap Tab focus within the drawer while open.
       if (e.key === "Tab" && panelRef.current) {
         const f = panelRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
         if (f.length === 0) return;
@@ -83,8 +68,6 @@ export function MobileNav({ followupsEnabled }: { followupsEnabled: boolean }) {
     };
   }, [open]);
 
-  // md:hidden conceals the drawer on desktop but leaves `open` set, so the
-  // scroll lock above would stay after a resize. Close when the desktop layout applies.
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 48rem)");
     const closeOnDesktop = () => {
@@ -94,7 +77,6 @@ export function MobileNav({ followupsEnabled }: { followupsEnabled: boolean }) {
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
 
-  // Swipe-right-to-close.
   const drag = useRef({ x0: 0, dx: 0, active: false });
   const onTouchStart = (e: React.TouchEvent) => {
     drag.current = { x0: e.touches[0].clientX, dx: 0, active: true };
@@ -119,9 +101,9 @@ export function MobileNav({ followupsEnabled }: { followupsEnabled: boolean }) {
       <style>{STYLE}</style>
 
       <header className="co-mnav flex items-center gap-2 border-b border-border px-4 pb-3 md:hidden">
-        <Link href="/" className="flex min-h-[44px] items-center gap-2" aria-label="career-ops home">
-          <CoMark size={26} />
-          <span className={`${instrumentSerif.className} relative -top-px text-xl text-landing`}>career-ops</span>
+        <Link href="/" className="flex min-h-[44px] items-center gap-2" aria-label="Devzard home">
+          <DevzardMark size={30} />
+          <span className="relative -top-px text-[18px] font-extrabold tracking-[0.18em] text-foreground">DEVZARD</span>
         </Link>
         <div className="ml-auto flex items-center gap-0.5">
           <ThemeToggle />
@@ -152,7 +134,7 @@ export function MobileNav({ followupsEnabled }: { followupsEnabled: boolean }) {
         onTouchEnd={onTouchEnd}
       >
         <div className="flex items-center justify-between px-4 py-3">
-          <span className={`${instrumentSerif.className} text-lg text-landing`}>Menu</span>
+          <span className="text-lg font-extrabold tracking-[0.14em] text-foreground">DEVZARD</span>
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -174,7 +156,7 @@ export function MobileNav({ followupsEnabled }: { followupsEnabled: boolean }) {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-3 rounded-lg px-3 py-3 text-[15px] transition-colors",
-                  active ? "bg-brand-soft text-brand-text" : "text-muted hover:bg-surface-hover hover:text-foreground",
+                  active ? "bg-brand-soft text-brand-text border border-brand/15" : "text-muted hover:bg-surface-hover hover:text-foreground",
                 )}
               >
                 <Icon className="size-5" />

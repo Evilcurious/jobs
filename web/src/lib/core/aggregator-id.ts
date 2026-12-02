@@ -44,14 +44,14 @@ export async function getAggregatorRule(): Promise<AggregatorRule | null> {
     if (!warned) {
       warned = true;
       console.warn(
-        `[career-ops] ${file} has no isAggregatorUrl/aggregatorPostingId export — What's New compares aggregator URLs by host only. Update career-ops to tell aggregator postings apart by posting id.`,
+        `[Devzard] ${file} has no isAggregatorUrl/aggregatorPostingId export — What's New compares aggregator URLs by host only. Update Devzard to tell aggregator postings apart by posting id.`,
       );
     }
   } catch {
     if (!warned) {
       warned = true;
       console.warn(
-        `[career-ops] could not load ${file} — What's New compares aggregator URLs by host only. Update career-ops to tell aggregator postings apart by posting id.`,
+        `[Devzard] could not load ${file} — What's New compares aggregator URLs by host only. Update Devzard to tell aggregator postings apart by posting id.`,
       );
     }
   }

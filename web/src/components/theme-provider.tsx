@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { isTheme, storedTheme, THEME_COLORS, THEME_STORAGE_KEY } from "@/lib/theme.mjs";
+import { isTheme, storedTheme, THEME_COLORS, THEME_STORAGE_KEY, LEGACY_THEME_KEY } from "@/lib/theme.mjs";
 
 export type Theme = "light" | "dark";
 
@@ -26,7 +26,7 @@ function applyTheme(theme: Theme) {
 
 function savedTheme(): Theme | null {
   try {
-    const value = window.localStorage.getItem(THEME_STORAGE_KEY);
+    const value = window.localStorage.getItem(THEME_STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_THEME_KEY);
     return isTheme(value) ? value : null;
   } catch {
     return null;
@@ -34,9 +34,6 @@ function savedTheme(): Theme | null {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  // Keep the server and first client snapshots identical. The bootstrap script
-  // establishes the document class before paint; the effect adopts it after
-  // hydration without forcing React to rebuild theme-dependent controls.
   const [theme, setThemeState] = useState<Theme>("dark");
 
   useEffect(() => {
@@ -45,15 +42,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const onSystemTheme = () => {
-      // A stored choice wins over later OS changes. With no stored choice, keep
-      // the bootstrap behavior live when the system preference changes.
       if (savedTheme()) return;
       const next = media.matches ? "dark" : "light";
       setThemeState(next);
       applyTheme(next);
     };
     const onStorage = (event: StorageEvent) => {
-      if (event.key !== THEME_STORAGE_KEY) return;
+      if (event.key !== THEME_STORAGE_KEY && event.key !== LEGACY_THEME_KEY) return;
       const next = storedTheme(event.newValue, media.matches ? "dark" : "light");
       setThemeState(next);
       applyTheme(next);

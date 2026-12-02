@@ -38,8 +38,8 @@ type RequestFeedback = { id: number; phase: "working" | "ready" | "error"; annou
 const loadMarkdown = () => import("@/components/assistant-markdown");
 const AssistantMarkdown = lazy(loadMarkdown);
 
-const CHAT_KEY = "career-ops:chat";
-const SIZE_KEY = "career-ops:assistant-size";
+const CHAT_KEY = "devzard:chat";
+const SIZE_KEY = "devzard:assistant-size";
 
 // Panel size. The 400×600 default is fine for a question; an onboarding
 // conversation or a long evaluation debrief is not a 400px-wide affair. Three
@@ -61,7 +61,7 @@ const NAV_RE = /<<\s*go:\s*(\/[a-z0-9/_-]*)\s*>>/gi;
 const REMEMBER_RE = /<<\s*remember:\s*([^>]+?)\s*>>/gi;
 
 const GREETING =
-  "Hi — I'm your career-ops assistant. I can walk you through onboarding, answer questions about your pipeline, or take you where you need to go. What would you like to do?";
+  "Hi — I'm your Devzard assistant. I can walk you through onboarding, answer questions about your pipeline, or take you where you need to go. What would you like to do?";
 
 // ── envelope parsing: act ONLY on complete <<act:ID {json}>> envelopes ────────
 function codeRanges(s: string): [number, number][] {
@@ -802,7 +802,7 @@ export function AssistantConsole() {
     const pending = pipeline.inbox.filter((j) => !j.done);
     if (!pipeline.applications.length && !pending.length) {
       return [
-        { label: "Help me get set up", send: "Help me get started with career-ops — what do you need from me?" },
+        { label: "Help me get set up", send: "Help me get started with Devzard — what do you need from me?" },
         { label: "Improve my CV", send: "Look at my CV and suggest the highest-impact improvements." },
       ];
     }

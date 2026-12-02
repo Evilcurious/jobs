@@ -1,30 +1,26 @@
 "use client";
 
-import { instrumentSerif } from "@/lib/fonts";
 import { HeroGlow } from "@/components/hero-glow";
 import { CvIngest } from "@/components/cv/cv-ingest";
 import { LinkedInPaste } from "@/components/linkedin-paste";
 import { OnboardingProgress } from "@/components/home/onboarding-progress";
+import { DevzardHeroLockup } from "@/components/devzard-logo";
 
-// The first-run takeover: when cv.md is missing, the CV-upload hero IS the home.
-// One input, value-coming framing (not a form), the same product chrome (HeroGlow
-// + dot-bg) so it feels like the app, not a gate. The whole aha (CV → free matches
-// → first score) flows from here.
 export function FirstRunHome() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-10 md:py-16">
-      <section className="dot-bg relative overflow-hidden rounded-2xl border border-border bg-surface/40 px-7 py-10 md:px-10 md:py-12">
+      <section className="dot-bg relative overflow-hidden rounded-2xl border border-border bg-surface/50 px-7 py-10 md:px-10 md:py-12">
         <HeroGlow />
-        {/* Readability scrim between the animated glow (z-0) and the copy (z-10):
-            the glow still reads at the edges, but text always sits on a surface that
-            clears WCAG AA contrast instead of washing out over a bright corner. */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 z-[1] bg-surface/55 backdrop-blur-[2px] dark:bg-background/45" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-[1] bg-surface/60 backdrop-blur-[2px] dark:bg-background/50" />
         <div className="relative z-10">
+          <div className="mb-6 flex justify-center md:justify-start">
+            <DevzardHeroLockup />
+          </div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-            <span className="text-faint">//</span> local-first · your machine
+            <span className="text-brand">//</span> local-first · your machine · devzard
           </p>
-          <h1 className={`${instrumentSerif.className} mt-3 text-4xl leading-[1.05] text-landing md:text-5xl`}>
-            Drop your CV. See who&apos;s hiring you in 60 seconds.
+          <h1 className="mt-3 text-4xl font-extrabold leading-[1.05] tracking-tight text-foreground md:text-5xl">
+            Drop your CV. See who&apos;s hiring you in <span className="text-brand">60 seconds</span>.
           </h1>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
             No account. Paste text or drop a .md / .txt file to start. A PDF needs an AI CLI in{" "}
@@ -40,8 +36,6 @@ export function FirstRunHome() {
         </div>
       </section>
       <LinkedInPaste />
-      {/* What comes after the CV, visible from the first second: the same checklist
-          that keeps growing on Today once the CV is in. */}
       <div className="mt-6">
         <OnboardingProgress compact />
       </div>

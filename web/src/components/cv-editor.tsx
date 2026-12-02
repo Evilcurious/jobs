@@ -19,7 +19,7 @@ import {
   shouldSave,
 } from "@/lib/cv-editor-state.mjs";
 
-const DRAFT_KEY = "career-ops.cv-draft";
+const DRAFT_KEY = "devzard.cv-draft";
 const AUTOSAVE_MS = 600;
 
 function readDraft() {

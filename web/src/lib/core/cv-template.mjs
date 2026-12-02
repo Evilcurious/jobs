@@ -22,7 +22,7 @@ import { BASE_CV_TEMPLATE } from "../run-prompts.mjs";
  * data-root.mjs spells out at length: `process.cwd()` is `<core>/web` here and
  * `<core>` on the CLI, so anything resolved against the cwd points one directory
  * too deep on exactly one of the two. Passing the root in also makes this testable
- * against a real checkout — `careerOpsRoot()` lives in a `@/`-aliased TS module
+ * against a real workspace — `careerOpsRoot()` lives in a `@/`-aliased TS module
  * that `node --test` cannot resolve (#3879).
  *
  * CAREER_OPS_PROFILE is the case that made it matter. cv-templates.mjs resolves a

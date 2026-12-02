@@ -1,8 +1,8 @@
 {
-  "name": "@career-ops/web",
+  "name": "@devzard/web",
   "version": "0.18.0",
   "private": true,
-  "description": "Official web experience for career-ops — local-first.",
+  "description": "Official web experience for Devzard — local-first.",
   "scripts": {
     "dev": "node server.mjs dev",
     "build": "next build",

@@ -269,7 +269,7 @@ Target: ${input}`;
     // cv.md or data/applications.md. The agent now emits the CV inline and the
     // backend (a plain Node process, no CLI sandbox) writes and renders it, so
     // pdf mode runs with no write tool at all.
-    return `${profileLine}You are tailoring the user's ATS-optimized CV for application #${input}, headless, on their machine. Run the REAL career-ops "pdf" mode's CONTENT step: follow modes/pdf.md's TAILORING rules exactly (do not improvise your own scoring or format). Apply its CONTENT rules — keyword injection, ordering, the competency grid, project selection, and its never-invent-a-skill rule. Its steps that shell out (the jd-skill-gap.mjs check) and its build/save/render steps are NOT performed on web runs; the platform handles output itself.
+    return `${profileLine}You are tailoring the user's ATS-optimized CV for application #${input}, headless, on their machine. Run the REAL Devzard "pdf" mode's CONTENT step: follow modes/pdf.md's TAILORING rules exactly (do not improvise your own scoring or format). Apply its CONTENT rules — keyword injection, ordering, the competency grid, project selection, and its never-invent-a-skill rule. Its steps that shell out (the jd-skill-gap.mjs check) and its build/save/render steps are NOT performed on web runs; the platform handles output itself.
 1. Read ${fromCheckout("modes/pdf.md", codeRoot)}, cv.md, ${profile}, and the evaluation report at ${JSON.stringify(reportFile ?? `reports/${input}-*.md`)} (for the JD keywords + analysis).
 2. Tailor the CV per modes/pdf.md: inject the JD's keywords into the summary + first bullets, reorder bullets within each experience entry by relevance, build the competency grid, pick the top 3–4 projects. Keep entire Work Experience entries in reverse-chronological order (newest start date first), preserving company, title, and dates from cv.md. Never promote an older role above a newer role for relevance. Before emitting HTML, check the job-period sequence is newest-first; move whole entries with their bullets and dates if needed. NEVER invent skills — only reword REAL experience using the JD's vocabulary.
 3. Fill ${templateFile(cvTemplate, codeRoot, userTemplatesDir)}'s {{...}} placeholders with the tailored content. Use that exact file: the platform already resolved it from cv.template through cv-templates.mjs, so do NOT run modes/pdf.md's own template-resolution step. ${CV_ENVELOPE_INSTRUCTION}
@@ -297,7 +297,7 @@ ${mem}
 End with EXACTLY one final line: VERDICT: {5 if a complete draft was written, else 1}/5 — {a one-line summary, ≤12 words}`;
   }
   if (kind === "fix-portal") {
-    return `A company's job-portal ATS slug is BROKEN — career-ops can no longer scan it, so it silently disappears from every future scan. Repair it (headless, on the user's machine):
+    return `A company's job-portal ATS slug is BROKEN — Devzard can no longer scan it, so it silently disappears from every future scan. Repair it (headless, on the user's machine):
 1. Run \`node ${shellFromCheckout("verify-portals.mjs", codeRoot)} --add "${input}"\` — it probes Greenhouse/Ashby/Lever for the company's correct ATS slug and prints the suggested ats + slug.
 2. Open portals.yml, find the "${input}" entry under tracked_companies, and update its careers_url (and any api/slug field) to the suggested WORKING ATS URL. Change ONLY this one company; preserve all other YAML structure, comments and formatting exactly.
 3. Re-run \`node ${shellFromCheckout("verify-portals.mjs", codeRoot)}\` and confirm "${input}" now shows ✅ live (not ❌).
@@ -348,7 +348,7 @@ VERDICT: {score}/5 — {reason in 12 words or fewer}
 
 ${postingInput}`;
   }
-  return `${profileLine}You are running the OFFICIAL career-ops job evaluation, HEADLESS, on the user's own machine. Today is ${today}. Run the REAL career-ops evaluation — do NOT improvise your own scoring.
+  return `${profileLine}You are running the OFFICIAL Devzard job evaluation, HEADLESS, on the user's own machine. Today is ${today}. Run the REAL Devzard evaluation — do NOT improvise your own scoring.
 
 1. Read ${fromCheckout(resolvedLang.evalModeFile, codeRoot)} and follow it EXACTLY — EVERY section its report template specifies, in its order, including the Machine Summary. Do not treat any list of sections in THIS prompt as the set to produce; that file is the only source of truth for which sections exist. Ground the fit in THIS person: read cv.md, ${profile} and modes/_profile.md.
 

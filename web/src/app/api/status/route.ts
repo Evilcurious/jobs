@@ -95,7 +95,7 @@ async function writeStatus(n: unknown, canon: string | null) {
   if (!fs.existsSync(script)) {
     return Response.json(
       {
-        error: "status updates need the career-ops scripts; this root has data only",
+        error: "status updates need the Devzard scripts; this root has data only",
         code: "core-script-missing",
       },
       { status: 503 },

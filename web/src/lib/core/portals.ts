@@ -59,7 +59,7 @@ export function writeTempPortals(f: FilterLists): string {
 
 export function cleanupTempPortals(file: string): void {
   try {
-    if (file.startsWith(os.tmpdir()) && file.includes("career-ops-explore-")) fs.unlinkSync(file);
+    if (file.startsWith(os.tmpdir()) && file.includes("Devzard-explore-")) fs.unlinkSync(file);
   } catch {
     /* best-effort */
   }

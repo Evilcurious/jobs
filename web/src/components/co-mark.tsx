@@ -1,24 +1,39 @@
-import { instrumentSerif } from "@/lib/fonts";
+// Devzard mark — DZ monogram with cyan slash. Replaces the old "co" badge.
+// Keeps the same export name for backward compat; new code should use DevzardMark.
+export function CoMark({ size = 32 }: { size?: number }) {
+  return <DevzardMark size={size} />;
+}
 
-// Brand mark — lowercase "co" on brand orange in Instrument Serif. Matches the
-// favicon (src/app/icon.tsx) and the career-ops-docs home one-for-one so the
-// app reads as a sibling. Dual meaning: "co" of career-ops AND "co" of
-// companies — the word the manifesto inverts ("…AI to choose companies").
-export function CoMark({ size = 28 }: { size?: number }) {
+export function DevzardMark({ size = 32 }: { size?: number }) {
   return (
     <span
       aria-hidden="true"
-      className={`${instrumentSerif.className} inline-flex shrink-0 items-center justify-center rounded-md bg-brand text-white`}
-      style={{
-        width: size,
-        height: size,
-        fontSize: Math.round(size * 0.78),
-        letterSpacing: "0.01em",
-        lineHeight: 1,
-        paddingBottom: Math.round(size * 0.08),
-      }}
+      className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-white/10 bg-[#080C18] shadow-sm"
+      style={{ width: size, height: size }}
     >
-      co
+      <svg viewBox="0 0 96 96" width={size} height={size} className="h-full w-full" role="img" aria-label="Devzard">
+        <rect width="96" height="96" rx="18" fill="#080C18" />
+        {/* D */}
+        <path
+          d="M 16 14 L 16 72 L 40.5 72 L 49 63.5 L 31.5 63.5 L 27.5 63.5 L 27.5 22.5 L 39.5 31.5 L 42.5 38.5 L 45.5 44.5 L 52.5 34 L 49.5 28 L 36 14 Z"
+          fill="white"
+        />
+        {/* Z */}
+        <path
+          d="M 37 14 L 88 14 L 78.5 24.5 L 57.5 24.5 L 47 24.5 L 37 14 Z M 79.5 24.5 L 42.5 72 L 38 76 L 79.5 76 L 87.5 67 L 66.5 67 L 62.5 67 L 79.5 40.5 L 82 36 L 79.5 24.5 Z"
+          fill="white"
+        />
+        {/* Cyan slash */}
+        <path d="M 30.5 63.5 L 54.5 33.5 L 61.5 27.5 L 63.5 27.5 L 64 28.5 L 38.5 63.5 Z" fill="#00C7E8" />
+      </svg>
+    </span>
+  );
+}
+
+export function DevzardWordmark({ className = "" }: { className?: string }) {
+  return (
+    <span className={`inline-flex items-center tracking-[0.18em] ${className}`} aria-label="DEVZARD">
+      DEVZARD
     </span>
   );
 }

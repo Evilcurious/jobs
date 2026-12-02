@@ -17,7 +17,7 @@ function planLabel(label: string): string {
 }
 
 // Soft total-activity budgets, including Claude cache reads. Persisted
-// `career-ops:usage-budget` values remain authoritative, so users who calibrated
+// `devzard:usage-budget` values remain authoritative, so users who calibrated
 // this brake signal to their plan keep their own ceilings.
 const DEFAULT_BUDGET = { w5: 140_000_000, w7: 1_000_000_000 };
 
@@ -39,9 +39,9 @@ export function UsageMeter() {
 
   useEffect(() => {
     try {
-      const cfg = localStorage.getItem("career-ops:config");
+      const cfg = localStorage.getItem("devzard:config");
       setCli(cfg ? JSON.parse(cfg).cliId || null : null);
-      const b = localStorage.getItem("career-ops:usage-budget");
+      const b = localStorage.getItem("Devzard:usage-budget");
       if (b) setBudget({ ...DEFAULT_BUDGET, ...JSON.parse(b) });
     } catch {
       /* ignore */

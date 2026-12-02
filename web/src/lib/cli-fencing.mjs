@@ -115,7 +115,7 @@ function codexGlobalFencingFlags({ network }) {
  * sandbox_mode=…` overrides a config.toml setting `sandbox_mode =
  * "danger-full-access"` (codex doctor then reports the filesystem and network
  * sandboxes as restricted). `-s`'s precedence over user config could not be
- * verified the same way, and most of career-ops' Codex call sites do not pass
+ * verified the same way, and most of Devzard' Codex call sites do not pass
  * --ignore-user-config (AI search is the one that does), so an unproven override
  * would leave the fence defeatable by any user who had set that key for other
  * work. Using `-c` for the mode also matches the network key, so the fencing

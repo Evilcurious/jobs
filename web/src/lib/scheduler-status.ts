@@ -9,7 +9,7 @@ import { osScheduleStatus } from "./scheduled-os-schedule.mjs";
 import { scheduledRunnerResourcePath, scheduledStorePath } from "./scheduled-runner-path.mjs";
 
 const execFileAsync = promisify(execFile);
-const TASK_NAME = "career-ops recurring scan";
+const TASK_NAME = "Devzard recurring scan";
 const LAUNCHD_LABEL = "io.career-ops.scheduled-scan";
 
 export type SchedulerStatus = {

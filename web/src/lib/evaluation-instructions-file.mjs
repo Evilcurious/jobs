@@ -17,7 +17,7 @@ export function writeEvaluationInstructions(root, instructions) {
     try {
       fs.rmSync(dir, { recursive: true, force: true });
     } catch (error) {
-      console.error("[career-ops] Failed to remove evaluation instructions:", error);
+      console.error("[Devzard] Failed to remove evaluation instructions:", error);
     }
   };
 

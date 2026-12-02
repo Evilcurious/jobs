@@ -22,8 +22,8 @@ import { createInboxSkipActions, queueInboxSkip, reportSkipRejections, restoreSk
 import { useEvaluationOptions } from "@/components/evaluation-options";
 import { CONFIG_KEY, subscribeConfig } from "@/lib/config-events.mjs";
 
-const SHORTLIST_KEY = "career-ops:shortlist";
-const HIDDEN_KEY = "career-ops:hidden";
+const SHORTLIST_KEY = "devzard:shortlist";
+const HIDDEN_KEY = "devzard:hidden";
 const BATCH = 20;
 type UndoNotice = { label: string; fn: () => Promise<void>; busy?: boolean; error?: string };
 

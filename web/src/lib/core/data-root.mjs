@@ -3,7 +3,7 @@
 // the .mjs extension included.
 
 /**
- * Resolve the career-ops data root, matching the core's `path-resolver.mjs`
+ * Resolve the Devzard data root, matching the core's `path-resolver.mjs`
  * EXACTLY.
  *
  * WHY THIS EXISTS — the divergence it closes:
@@ -36,7 +36,7 @@
  * Absolute env values and marker contents are unaffected — `path.resolve` returns
  * an absolute input unchanged — so every existing install keeps its current root.
  *
- * @param {string} coreRoot Absolute path to the career-ops checkout (path-resolver's `__dirname`).
+ * @param {string} coreRoot Absolute path to the Devzard checkout (path-resolver's `__dirname`).
  * @param {(p: string) => string | null} readMarker Reads a file, or null when absent/unreadable.
  * @param {NodeJS.ProcessEnv} env
  * @param {(...parts: string[]) => string} resolve `path.resolve`

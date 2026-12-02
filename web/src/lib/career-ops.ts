@@ -30,14 +30,14 @@ import { NOTES_START, NOTES_END, profilePath as profileMemoryPath, readProfileMe
 import { normalizeMemoryFact } from "@/lib/memory-fact.mjs";
 
 /**
- * Resolve the career-ops DATA root — the directory holding the user's files
+ * Resolve the Devzard DATA root — the directory holding the user's files
  * (cv.md, data/, reports/). Same precedence as the core: CAREER_OPS_ROOT →
  * CAREER_OPS_DATA_DIR → `.career-ops-data` marker → the checkout itself. For
  * scripts, system modes and templates use resolveCodeRoot() (core/code-root.mjs).
  */
 export function careerOpsRoot(): string {
   // `process.cwd()` is `<core>/web` for `next dev`/`next start`, so its parent is
-  // the core checkout — the same directory `path-resolver.mjs` calls `__dirname`.
+  // the core workspace — the same directory `path-resolver.mjs` calls `__dirname`.
   // resolveDataRoot() needs it explicitly because relative env values and marker
   // contents resolve against it; see data-root.mjs for why that base matters.
   //
@@ -69,7 +69,7 @@ export function careerOpsRoot(): string {
  * `execFile`/`spawn` argument — Next's bundler statically traces such literals
  * as module imports and fails the production build otherwise.
  *
- * Scripts live in the engine checkout — never in the data root. Under the #524
+ * Scripts live in the engine workspace — never in the data root. Under the #524
  * split layout (CAREER_OPS_ROOT pointing at a data-only directory) the data
  * root has no `.mjs` files, so resolving here made every script-driven endpoint
  * (Explore discovery, doctor, portals verify, followups, run) report the

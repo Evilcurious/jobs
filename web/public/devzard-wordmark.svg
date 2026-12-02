@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220" role="img">
+  <title>Devzard</title>
+  <rect width="400" height="220" rx="16" fill="#080C18"/>
+  <!-- DZ Mark -->
+  <g transform="translate(152, 20)">
+    <path d="M 16 14 L 16 72 L 40.5 72 L 49 63.5 L 31.5 63.5 L 27.5 63.5 L 27.5 22.5 L 39.5 31.5 L 42.5 38.5 L 45.5 44.5 L 52.5 34 L 49.5 28 L 36 14 Z" fill="white"/>
+    <path d="M 37 14 L 88 14 L 78.5 24.5 L 57.5 24.5 L 47 24.5 L 37 14 Z M 79.5 24.5 L 42.5 72 L 38 76 L 79.5 76 L 87.5 67 L 66.5 67 L 62.5 67 L 79.5 40.5 L 82 36 L 79.5 24.5 Z" fill="white"/>
+    <path d="M 30.5 63.5 L 54.5 33.5 L 61.5 27.5 L 63.5 27.5 L 64 28.5 L 38.5 63.5 Z" fill="#00C7E8"/>
+  </g>
+  <text x="200" y="145" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="800" font-size="30" letter-spacing="10" fill="white">DEVZARD</text>
+  <text x="200" y="165" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" letter-spacing="3" fill="#00C7E8" font-weight="600">WHERE TALENT MEETS OPPORTUNITY</text>
+  <rect x="150" y="178" width="100" height="2" rx="1" fill="#00C7E8" opacity="0.5"/>
+</svg>
