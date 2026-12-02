@@ -11,28 +11,21 @@ export const metadata: Metadata = {
   title: "Devzard — where talent meets opportunity",
   description: "Devzard: local-first career workspace. Discover roles, score fit, and ship applications — all on your machine.",
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Devzard" },
-  icons: {
-    icon: "/icon.svg",
-  },
+  icons: { icon: "/icon.svg", apple: "/icon.svg" },
 };
 
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: "#070B14",
+  themeColor: "#080C18",
 };
 
-// Before paint: set theme class + tint browser chrome to match --bg
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('devzard:theme')||localStorage.getItem('devzard:theme');var s=t==='light'||t==='dark'?t:null;var d=s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');document.head.appendChild(m);}m.setAttribute('content',d?'#070B14':'#F8FAFC');}catch(e){document.documentElement.classList.add('dark');}})();`;
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('devzard:theme')||localStorage.getItem('career-ops:theme');var s=t==='light'||t==='dark'?t:null;var d=s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');document.head.appendChild(m);}m.setAttribute('content',d?'#080C18':'#F2F5F8');}catch(e){document.documentElement.classList.add('dark');}})();`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   await connection();
   const followupsEnabled = readFollowupsEnabled();
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${instrumentSerif.variable} ${instrumentSerifItalic.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${instrumentSerif.variable} ${instrumentSerifItalic.variable}`}>
       <body className="font-sans antialiased">
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <RouteProgressHost />
