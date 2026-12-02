@@ -12,6 +12,7 @@ import { cn } from "@/lib/cn";
 import { CadenceSettings } from "@/components/followups/cadence-settings";
 import { TemplatesSection } from "@/components/templates/templates-section";
 import { ApiKeysManager } from "@/components/api-keys-manager";
+import { IntegrationsManager } from "@/components/integrations-manager";
 import { persistCliId, readSavedCliId } from "@/lib/saved-cli";
 import { keepIfInstalled, pickDefaultInstalled } from "@/lib/cli-pick.mjs";
 import { CONFIG_KEY as STORAGE_KEY, writeConfig } from "@/lib/config-events.mjs";
@@ -303,6 +304,9 @@ export function ConfigForm() {
         <ApiKeysManager />
       </div>
 
+      <div className="mt-8">
+        <IntegrationsManager />
+      </div>
       <CadenceSettings />
 
       <TemplatesSection kind="cv" />
