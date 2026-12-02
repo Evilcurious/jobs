@@ -165,7 +165,7 @@ export function CvEditor() {
     <div className="mx-auto max-w-6xl px-6 py-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl tracking-tight text-landing">CV editor</h1>
+          <h1 className="flex items-center gap-3 font-display text-2xl tracking-tight text-landing">CV editor <a href="/cv/maker" className="inline-flex items-center gap-1.5 rounded-full bg-[#00C7E8] px-3 py-1 text-xs font-semibold tracking-normal text-[#04131A] shadow-[0_2px_10px_rgba(0,199,232,0.25)] hover:bg-[#0AE6FF]">✨ New: CV Maker <span className="rounded-full bg-white/90 px-1.5 py-0.5 text-[10px]">AI + No-AI</span></a></h1>
           <p className="mt-1 text-sm text-muted">
             Edit <code className="text-foreground">cv.md</code> with live preview.
             {state.phase === "ready" && !state.exists && state.content === "" && (

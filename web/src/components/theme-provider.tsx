@@ -27,7 +27,7 @@ function applyTheme(theme: Theme) {
 function savedTheme(): Theme | null {
   try {
     const value = window.localStorage.getItem(THEME_STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_THEME_KEY);
-    return isTheme(value) ? value : null;
+    return isTheme(value) ? (value as Theme) : null;
   } catch {
     return null;
   }
