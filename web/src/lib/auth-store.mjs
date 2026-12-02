@@ -43,10 +43,12 @@ export function ensureAdmin() {
 }
 
 export function getUserByEmail(email) {
+  ensureAdmin();
   const db = load();
   return db.users.find(u => u.email.toLowerCase() === email.toLowerCase()) || null;
 }
 export function getUserById(id) {
+  ensureAdmin();
   const db = load();
   return db.users.find(u => u.id === id) || null;
 }
@@ -75,6 +77,7 @@ export function createUser({ email, password, ip, provider = "local" }) {
   return { ok: true, user };
 }
 export function verifyUser(email, password) {
+  ensureAdmin();
   const u = getUserByEmail(email);
   if (!u) return null;
   if (u.passwordHash !== hash(password)) return null;
