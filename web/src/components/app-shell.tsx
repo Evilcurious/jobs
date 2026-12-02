@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import { AssistantConsole } from "@/components/assistant-console";
 import { MobileNav } from "@/components/mobile-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LookButton } from "@/components/look-popup";
 import { BackToTop } from "@/components/back-to-top";
 import { CommandPalette } from "@/components/command-palette";
 import { JobsProvider } from "@/components/jobs/job-store";
@@ -115,9 +116,10 @@ export function AppShell({ children, followupsEnabled }: { children: React.React
                   <div className="rounded-xl bg-white/[0.04] p-3 ring-1 ring-white/10">
                     <UsageMeter />
                   </div>
+                  <LookButton />
                   <div className="flex items-center justify-between gap-2 rounded-lg bg-white/[0.04] px-3 py-2 ring-1 ring-white/10">
                     <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50">Theme</span>
-                    <ThemeToggle showLabel />
+                    <ThemeToggle />
                   </div>
                   <p className="px-2 font-mono text-[10px] leading-relaxed text-white/30">
                     Local-first. Your data never leaves your machine. <span className="text-[#00C7E8]">●</span> Devzard v0.18

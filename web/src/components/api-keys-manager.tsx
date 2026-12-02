@@ -11,7 +11,7 @@ const PROVIDERS = [
   { id: "openrouter", label: "OpenRouter", hint: "sk-or-v1-…", url: "https://openrouter.ai/keys", env: "OPENROUTER_API_KEY" },
 ] as const;
 
-export function ApiKeysManager() {
+export function ApiKeysManager({ perUser = false }: { perUser?: boolean } = {}) {
   const [masked, setMasked] = useState<Record<string, string>>({});
   const [has, setHas] = useState<Record<string, boolean>>({});
   const [viaEnv, setViaEnv] = useState<Record<string, boolean>>({});
@@ -24,7 +24,7 @@ export function ApiKeysManager() {
   async function load() {
     setLoading(true);
     try {
-      const r = await fetch("/api/api-keys");
+      const r = await fetch(perUser ? "/api/user/api-keys" : "/api/api-keys");
       const j = await r.json();
       setMasked(j.masked ?? {});
       setHas(j.has ?? {});
@@ -40,7 +40,7 @@ export function ApiKeysManager() {
     if (!val) return;
     setSaving(id);
     try {
-      const r = await fetch("/api/api-keys", {
+      const r = await fetch(perUser ? "/api/user/api-keys" : "/api/api-keys", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ [id]: val }),
@@ -60,7 +60,7 @@ export function ApiKeysManager() {
   async function clearProvider(id: string) {
     setSaving(id);
     try {
-      await fetch(`/api/api-keys?provider=${id}`, { method: "DELETE" });
+      await fetch(`${perUser ? "/api/user/api-keys" : "/api/api-keys"}?provider=${id}`, { method: "DELETE" });
       await load();
     } finally { setSaving(null); }
   }

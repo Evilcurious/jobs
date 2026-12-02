@@ -21,6 +21,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/cv", label: "CV", icon: FileText },
   { href: "/cv/maker", label: "CV Maker", icon: Wand2, chip: "New" },
   { href: "/documents", label: "Documents", icon: Files },
+  { href: "/settings", label: "Settings", icon: Settings },
   { href: "/config", label: "Config", icon: Settings },
 ];
 

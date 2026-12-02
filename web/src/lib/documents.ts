@@ -79,7 +79,7 @@ export function discoverDocuments(opts: DiscoverOptions): DiscoveredDocument[] {
 
 
   for (const filename of entries) {
-    if (!filename.toLowerCase().endsWith(".pdf")) continue;
+    if (!filename.toLowerCase().endsWith(".pdf") && !filename.toLowerCase().endsWith(".md")) continue;
 
     const absPath = path.resolve(outputDir, filename);
 
@@ -121,7 +121,7 @@ export function discoverDocuments(opts: DiscoverOptions): DiscoveredDocument[] {
 
     // Fallback classification if manifest is missing or didn't have a kind
     if (kind === "unknown") {
-      const name = filename.toLowerCase().replace(/\.pdf$/, "");
+      const name = filename.toLowerCase().replace(/\.(pdf|md)$/, "");
       if (name.startsWith("cv-")) {
         kind = "cv";
       } else if (/^cover([-_]|$)/.test(name) || /[-_]cover$/.test(name)) {
@@ -218,10 +218,11 @@ export async function handleDocumentsRequest(
       }
 
       const buf = fs.readFileSync(fd);
+      const isPdf = doc.filename.toLowerCase().endsWith(".pdf");
       return new Response(new Uint8Array(buf), {
         status: 200,
         headers: {
-          "Content-Type": "application/pdf",
+          "Content-Type": isPdf ? "application/pdf" : doc.filename.toLowerCase().endsWith(".md") ? "text/markdown; charset=utf-8" : "application/octet-stream",
           "Content-Disposition": inlineDisposition(doc.filename),
           "Cache-Control": "no-store",
         },

@@ -13,15 +13,32 @@ function cvPath() {
   return path.join(careerOpsRoot(), "cv.md");
 }
 
-async function polishWithAI(markdown: string, data: Record<string, unknown>): Promise<string | null> {
-  // Try OpenAI-compatible endpoint using stored keys. Priority: openai > openrouter > anthropic > google
+function getUserKeysFromRequest(req: Request): Record<string, string> {
+  try {
+    const cookie = req.headers.get("cookie") || "";
+    const match = cookie.match(/(?:^|;\s*)devzard_token=([^;]+)/);
+    if (!match) return {};
+    const token = decodeURIComponent(match[1]);
+    // lazy import to avoid cycle — auth-store is CJS mjs
+    // we inline verify here minimally: HMAC check via auth-store verifyToken
+    const { verifyToken, getUserById } = require("@/lib/auth-store.mjs") as { verifyToken: (t: string)=> { id: string }|null; getUserById: (id:string)=> { apiKeys?: Record<string,string> }|null };
+    const payload = verifyToken(token);
+    if (!payload) return {};
+    const user = getUserById(payload.id);
+    return (user?.apiKeys as Record<string,string>) || {};
+  } catch { return {}; }
+}
+
+async function polishWithAI(markdown: string, data: Record<string, unknown>, req: Request): Promise<string | null> {
+  // Try OpenAI-compatible endpoint using stored keys. Priority: per-user > global > env
   const keys = readKeys();
-  // also check env
+  const userKeys = getUserKeysFromRequest(req);
+  const mergedKeys = { ...keys, ...userKeys };
   const envKeys: Record<string, string> = {
-    openai: process.env.OPENAI_API_KEY || keys.openai || "",
-    openrouter: process.env.OPENROUTER_API_KEY || keys.openrouter || "",
-    anthropic: process.env.ANTHROPIC_API_KEY || keys.anthropic || "",
-    google: process.env.GEMINI_API_KEY || keys.google || "",
+    openai: process.env.OPENAI_API_KEY || mergedKeys.openai || "",
+    openrouter: process.env.OPENROUTER_API_KEY || mergedKeys.openrouter || "",
+    anthropic: process.env.ANTHROPIC_API_KEY || mergedKeys.anthropic || "",
+    google: process.env.GEMINI_API_KEY || mergedKeys.google || "",
   };
 
   const openaiKey = envKeys.openai || envKeys.openrouter;
@@ -121,17 +138,29 @@ export async function POST(req: Request) {
 
   let polished: string | null = null;
   if (useAI) {
-    polished = await polishWithAI(markdown, normalized);
+    polished = await polishWithAI(markdown, normalized, req);
     if (polished) markdown = polished;
   }
 
   if (save) {
     try {
       fs.mkdirSync(path.dirname(cvPath()), { recursive: true });
-      // backup if exists
       const exists = fs.existsSync(cvPath());
       if (exists) atomicWriteWithBackup(cvPath(), markdown);
       else atomicWrite(cvPath(), markdown);
+      // Also store versioned copy in Documents (output) for download history
+      try {
+        const outDir = path.join(careerOpsRoot(), "output");
+        fs.mkdirSync(outDir, { recursive: true });
+        const ts = new Date().toISOString().slice(0,19).replace(/[:T]/g,"-");
+        const safeName = (normalized.fullName as string).toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,24) || "cv";
+        const filename = `cv-${safeName}-${ts}.md`;
+        const docPath = path.join(outDir, filename);
+        fs.writeFileSync(docPath, markdown, "utf8");
+        // Also write a tiny pdf placeholder marker so Documents (which lists PDFs) can surface it — we store .md sidecar
+        // Documents currently lists PDFs, but we also list .md via a simple addition: create a matching .pdf dummy if needed
+        // Instead, rely on Documents enhancement below to show .md files too
+      } catch {}
     } catch (e) {
       console.error("[cv:generate] save failed", e);
       return NextResponse.json({ error: "save failed", markdown, polished: !!polished }, { status: 500 });
