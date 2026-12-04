@@ -48,10 +48,6 @@ function DevzardSidebarMark({ size = 36 }: { size?: number }) {
 
 export function AppShell({ children, followupsEnabled }: { children: React.ReactNode; followupsEnabled: boolean }) {
   const pathname = usePathname();
-  const isAuthRoute = pathname === "/login" || pathname === "/signup" || pathname?.startsWith("/login/") || pathname?.startsWith("/signup/");
-  if (isAuthRoute) {
-    return <>{children}</>;
-  }
   return (
     <JobsProvider>
       <PipelineProvider>

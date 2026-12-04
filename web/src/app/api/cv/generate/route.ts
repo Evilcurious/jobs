@@ -29,11 +29,10 @@ function getUserKeysFromRequest(req: Request): Record<string, string> {
   } catch { return {}; }
 }
 
-async function polishWithAI(markdown: string, data: Record<string, unknown>, req: Request): Promise<string | null> {
+async function polishWithAI(markdown: string, data: Record<string, unknown>): Promise<string | null> {
   // Try OpenAI-compatible endpoint using stored keys. Priority: per-user > global > env
   const keys = readKeys();
-  const userKeys = getUserKeysFromRequest(req);
-  const mergedKeys = { ...keys, ...userKeys };
+  const mergedKeys = keys;
   const envKeys: Record<string, string> = {
     openai: process.env.OPENAI_API_KEY || mergedKeys.openai || "",
     openrouter: process.env.OPENROUTER_API_KEY || mergedKeys.openrouter || "",
@@ -41,10 +40,16 @@ async function polishWithAI(markdown: string, data: Record<string, unknown>, req
     google: process.env.GEMINI_API_KEY || mergedKeys.google || "",
   };
 
-  const openaiKey = envKeys.openai || envKeys.openrouter;
+  let customApi: { baseUrl: string; apiKey: string; model: string } | null = null;
+  try {
+    const { listCustomApis } = await import("@/lib/custom-apis-store.mjs");
+    const customs = listCustomApis().filter((a: { enabled?: boolean; baseUrl: string }) => a.enabled !== false && a.baseUrl);
+    if (customs.length) customApi = { baseUrl: customs[0].baseUrl, apiKey: customs[0].apiKey, model: customs[0].model };
+  } catch {}
+  const openaiKey = envKeys.openai || envKeys.openrouter || customApi?.apiKey || "";
   if (openaiKey) {
-    const baseUrl = process.env.OPENAI_BASE_URL || (envKeys.openrouter ? "https://openrouter.ai/api/v1" : "https://api.openai.com/v1");
-    const model = process.env.OPENAI_MODEL || process.env.CAREER_OPS_MODEL || "gpt-4o-mini";
+    const baseUrl = customApi?.baseUrl || process.env.OPENAI_BASE_URL || (envKeys.openrouter ? "https://openrouter.ai/api/v1" : "https://api.openai.com/v1");
+    const model = customApi?.model || process.env.OPENAI_MODEL || process.env.CAREER_OPS_MODEL || "gpt-4o-mini";
     try {
       const r = await fetch(`${baseUrl.replace(/\/$/, "")}/chat/completions`, {
         method: "POST",
@@ -138,7 +143,7 @@ export async function POST(req: Request) {
 
   let polished: string | null = null;
   if (useAI) {
-    polished = await polishWithAI(markdown, normalized, req);
+    polished = await polishWithAI(markdown, normalized);
     if (polished) markdown = polished;
   }
 

@@ -24,12 +24,6 @@ export const INTEGRATIONS = {
     scopes: ["drive.file"],
     env: "GOOGLE_DRIVE_TOKEN",
   },
-  vercel: {
-    label: "Vercel",
-    description: "Deploy & host your portfolio / CV site",
-    scopes: ["vercel:deploy"],
-    env: "VERCEL_TOKEN",
-  },
 };
 
 function filePath() {

@@ -8,14 +8,12 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   gmail: Mail,
   notion: Database,
   drive: HardDrive,
-  vercel: Rocket,
 };
 
 const OAUTH_URLS: Record<string, string> = {
   gmail: "https://console.cloud.google.com/apis/credentials",
   notion: "https://www.notion.so/my-integrations",
   drive: "https://console.cloud.google.com/apis/credentials",
-  vercel: "https://vercel.com/account/tokens",
 };
 
 type Provider = {

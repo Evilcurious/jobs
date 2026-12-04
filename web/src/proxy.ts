@@ -6,26 +6,8 @@ import {
   parseAllowedOrigins,
 } from "@/lib/origin-guard.mjs";
 
-const PUBLIC_PATHS = ["/login", "/signup", "/api/auth", "/_next", "/favicon", "/icon.svg", "/public"];
-
-function isPublic(pathname: string) {
-  return PUBLIC_PATHS.some(p => pathname.startsWith(p));
-}
 
 export function proxy(req: NextRequest) {
-  // Auth gate: redirect unauthenticated users to login (except public paths)
-  const token = req.cookies.get("devzard_token")?.value;
-  const pathname = req.nextUrl.pathname;
-  if (!token && !isPublic(pathname)) {
-    if (pathname.startsWith("/api/")) {
-      // let API handle its own 401
-    } else {
-      const url = req.nextUrl.clone();
-      url.pathname = "/login";
-      return NextResponse.redirect(url);
-    }
-  }
-
   // Preview / sandbox hosts (Arena Live Preview) — treat as trusted even though
   // they are not loopback. Otherwise checkRequest would 403 the preview iframe.
   const rawHost = req.headers.get("host") || "";
