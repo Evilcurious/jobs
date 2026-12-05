@@ -24,6 +24,12 @@ export const INTEGRATIONS = {
     scopes: ["drive.file"],
     env: "GOOGLE_DRIVE_TOKEN",
   },
+  google_oauth: {
+    label: "Google OAuth",
+    description: "Sign in with Google — OAuth 2.0 (Client ID/Secret). Used for Gmail & Drive auth.",
+    scopes: ["openid", "email", "profile", "https://www.googleapis.com/auth/gmail.readonly"],
+    env: "GOOGLE_CLIENT_ID",
+  },
 };
 
 function filePath() {

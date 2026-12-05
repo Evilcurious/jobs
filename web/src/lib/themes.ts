@@ -9,7 +9,7 @@ export type ThemeDef = {
   kind: "dark" | "light";
   accent: string;
   description: string;
-  preview: [string, string, string]; // bg, surface, accent
+  preview: [string, string, string];
 };
 
 export const THEMES: ThemeDef[] = [
@@ -67,23 +67,24 @@ export const LANGUAGES = [
   { code: "ko", name: "한국어", flag: "🇰🇷" },
 ] as const;
 
+// Native CSS cursors only — GPU-friendly, no JS mousemove, no lag
 export const CURSORS = [
-  { id: "default", name: "Default", css: "auto", icon: "↖" },
+  { id: "default", name: "Default", css: "default", icon: "↖" },
   { id: "pointer", name: "Pointer", css: "pointer", icon: "👆" },
   { id: "crosshair", name: "Crosshair", css: "crosshair", icon: "✛" },
-  { id: "neon", name: "Neon Dot", css: "auto", icon: "🔵", custom: "neon" },
-  { id: "ring", name: "Ring", css: "auto", icon: "⭕", custom: "ring" },
-  { id: "sparkle", name: "Sparkle", css: "auto", icon: "✨", custom: "sparkle" },
-  { id: "arrow", name: "Arrow", css: "default", icon: "➡️" },
-  { id: "hand", name: "Hand", css: "grab", icon: "✋" },
-  { id: "text", name: "Text Beam", css: "text", icon: "I" },
+  { id: "text", name: "Text", css: "text", icon: "I" },
   { id: "move", name: "Move", css: "move", icon: "✥" },
-  { id: "zoom", name: "Zoom", css: "zoom-in", icon: "🔍" },
+  { id: "grab", name: "Grab", css: "grab", icon: "✋" },
+  { id: "grabbing", name: "Grabbing", css: "grabbing", icon: "🤏" },
+  { id: "zoom-in", name: "Zoom In", css: "zoom-in", icon: "🔍" },
+  { id: "zoom-out", name: "Zoom Out", css: "zoom-out", icon: "🔎" },
   { id: "cell", name: "Cell", css: "cell", icon: "▦" },
   { id: "copy", name: "Copy", css: "copy", icon: "⎘" },
   { id: "alias", name: "Alias", css: "alias", icon: "↗" },
-  { id: "not-allowed", name: "Blocked", css: "not-allowed", icon: "🚫" },
+  { id: "help", name: "Help", css: "help", icon: "❓" },
   { id: "wait", name: "Wait", css: "wait", icon: "⏳" },
+  { id: "progress", name: "Progress", css: "progress", icon: "⏳" },
+  { id: "not-allowed", name: "Blocked", css: "not-allowed", icon: "🚫" },
 ] as const;
 
 export type LangCode = typeof LANGUAGES[number]["code"];
