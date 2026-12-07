@@ -1,16 +1,16 @@
 {
-  "name": "career-ops",
+  "name": "devzard",
   "metadata": {
     "description": "Open-source AI job search that runs locally in your AI coding CLI: scan job portals, evaluate listings into a structured A-H report with a 1-5 score, tailor your CV, track applications",
     "version": "1.40.0"
   },
   "owner": {
-    "name": "santifer",
-    "url": "https://santifer.io"
+    "name": "Devzard",
+    "url": "https://github.com/Evilcurious/jobs"
   },
   "plugins": [
     {
-      "name": "career-ops",
+      "name": "devzard",
       "source": "./",
       "description": "Open-source AI job search that runs locally in your AI coding CLI: scan job portals, evaluate listings into a structured A-H report with a 1-5 score, tailor your CV, track applications",
       "category": "productivity",
